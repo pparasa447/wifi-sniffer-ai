@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "packets_read": 4,
+  "decoded_frames": 4,
+  "malformed_frames": 0,
+  "unsupported_linktype_packets": 0,
+  "truncated_frames": 0,
+  "frame_types": {
+    "management": 4
+  },
+  "management_subtypes": {
+    "association_response": 1,
+    "beacon": 1,
+    "deauthentication": 1,
+    "reassociation_response": 1
+  },
+  "band_counts": {
+    "5_GHz": 1,
+    "6_GHz": 3
+  },
+  "signal_dbm": {
+    "samples": 4,
+    "min": -72,
+    "median": -51.5,
+    "max": -45
+  },
+  "retry": {
+    "flagged": 1,
+    "eligible_observed": 4,
+    "fraction": 0.25
+  },
+  "capture_span_seconds": 3.0,
+  "feature_evidence": {
+    "EHT_capabilities": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "EHT_operation": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "HE_6GHz_band_capabilities": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "HE_capabilities": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "HE_operation": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "PMF_capable": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "PMF_required": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "RSN_present": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "SAE_AKM_advertised": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "multi_link_element": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    }
+  },
+  "status_events": [
+    {
+      "frame": 2,
+      "subtype": "association_response",
+      "status": 0
+    },
+    {
+      "frame": 3,
+      "subtype": "reassociation_response",
+      "status": 17
+    }
+  ],
+  "reason_events": [
+    {
+      "frame": 4,
+      "subtype": "deauthentication",
+      "reason": 3
+    }
+  ],
+  "findings": [
+    {
+      "code": "retry_observed",
+      "summary": "802.11 Retry flag observed; capture retry fraction is not packet-loss rate.",
+      "frame_refs": [
+        3
+      ],
+      "reference_count": 1
+    },
+    {
+      "code": "nonzero_status",
+      "summary": "Nonzero management status observed; investigate context, without inferring a root cause.",
+      "frame_refs": [
+        3
+      ],
+      "reference_count": 1
+    },
+    {
+      "code": "disconnect_event",
+      "summary": "Disassociation/deauthentication management frame observed; inspect reason code and surrounding trace.",
+      "frame_refs": [
+        4
+      ],
+      "reference_count": 1
+    },
+    {
+      "code": "reassociation_observed",
+      "summary": "Reassociation management frames observed; not proof of a completed roam or outage duration.",
+      "frame_refs": [
+        3
+      ],
+      "reference_count": 1
+    },
+    {
+      "code": "modern_phy_advertisement",
+      "summary": "HE/EHT/Multi-Link element identifiers observed; advertisement is not proof of negotiated capabilities or active MLO.",
+      "frame_refs": [
+        1,
+        2
+      ],
+      "reference_count": 2
+    }
+  ],
+  "limitations": [
+    "Only observed frames; no payload, SSID, MAC address, key or absolute timestamp output.",
+    "IE identifiers indicate observed advertisement only; no 320 MHz, 4096-QAM, puncturing or active MLO claim without PHY/link evidence.",
+    "No throughput, packet-loss, causal power attribution or complete roaming latency inference. Multiple interfaces may have unsynchronized timestamps.",
+    "Protected management contents and unsupported link types are not decrypted or decoded. Wi-Fi 8/802.11bn is research roadmap only."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "packets_read": 33,
+  "decoded_frames": 33,
+  "malformed_frames": 0,
+  "unsupported_linktype_packets": 0,
+  "truncated_frames": 0,
+  "frame_types": {
+    "control": 6,
+    "data": 3,
+    "management": 24
+  },
+  "management_subtypes": {
+    "action": 5,
+    "beacon": 19
+  },
+  "band_counts": {
+    "2.4_GHz": 33
+  },
+  "signal_dbm": {
+    "samples": 33,
+    "min": -66,
+    "median": -43,
+    "max": -40
+  },
+  "retry": {
+    "flagged": 1,
+    "eligible_observed": 27,
+    "fraction": 0.037
+  },
+  "capture_span_seconds": 1.228736,
+  "feature_evidence": {
+    "HT_capabilities": {
+      "count": 19,
+      "frame_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "HT_operation": {
+      "count": 19,
+      "frame_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    }
+  },
+  "status_events": [],
+  "reason_events": [],
+  "findings": [
+    {
+      "code": "retry_observed",
+      "summary": "802.11 Retry flag observed; capture retry fraction is not packet-loss rate.",
+      "frame_refs": [
+        16
+      ],
+      "reference_count": 1
+    }
+  ],
+  "limitations": [
+    "Only observed frames; no payload, SSID, MAC address, key or absolute timestamp output.",
+    "IE identifiers indicate observed advertisement only; no 320 MHz, 4096-QAM, puncturing or active MLO claim without PHY/link evidence.",
+    "No throughput, packet-loss, causal power attribution or complete roaming latency inference. Multiple interfaces may have unsynchronized timestamps.",
+    "Protected management contents and unsupported link types are not decrypted or decoded. Wi-Fi 8/802.11bn is research roadmap only."
+  ]
+}

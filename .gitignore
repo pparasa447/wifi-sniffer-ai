@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Keep lab captures local
+captures/
+*.pcap
+*.pcapng
+*.cap
+!examples/synthetic/wifi7_markers.pcap
