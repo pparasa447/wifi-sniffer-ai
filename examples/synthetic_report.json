@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "eap_rounds": [],
   "packets_read": 4,
   "decoded_frames": 4,
   "malformed_frames": 0,
@@ -73,6 +74,12 @@
       ]
     },
     "PMF_required": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "RSN_pairwise_CCMP_128": {
       "count": 1,
       "frame_refs": [
         1

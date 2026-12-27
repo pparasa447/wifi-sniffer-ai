@@ -1,6 +1,7 @@
 """Conservative radiotap and 802.11 management/header metadata decoding."""
 from dataclasses import dataclass, field
 import struct
+from .enterprise import inspect_data
 
 MGMT={0:"association_request",1:"association_response",2:"reassociation_request",3:"reassociation_response",4:"probe_request",5:"probe_response",8:"beacon",9:"atim",10:"disassociation",11:"authentication",12:"deauthentication",13:"action",14:"action_no_ack"}
 IE={45:"HT_capabilities",61:"HT_operation",191:"VHT_capabilities",192:"VHT_operation"}
@@ -27,6 +28,7 @@ class Frame:
     # Internal only; never returned by the report.
     transmitter:bytes|None=None
     receiver:bytes|None=None
+    eap:tuple|None=None
     bssid:bytes|None=None
 
 def _radiotap(raw):
@@ -65,14 +67,34 @@ def _rsn_features(v):
         if pos+2>len(v):return features
         n=int.from_bytes(v[pos:pos+2],"little");pos+=2
         if n>(len(v)-pos)//4:return features
-        if field=="akm":
-            for j in range(n):
-                suite=v[pos+j*4:pos+j*4+4]
-                if suite[:3]==b"\x00\x0f\xac":
-                    if suite[3] in (8,9): features.append("SAE_AKM_advertised")
-                    elif suite[3] in (3,4):features.append("FT_AKM_advertised")
-                    elif suite[3]==18: features.append("OWE_AKM_advertised")
+        if not n:
+            return ["RSN_present"]
+        for j in range(n):
+            suite = v[pos+j*4:pos+j*4+4]
+            if suite[:3] != bytes.fromhex("000fac"):
+                continue
+            selector = suite[3]
+            if field == "pairwise":
+                cipher = {2:"TKIP", 4:"CCMP_128", 8:"GCMP_128", 9:"GCMP_256", 10:"CCMP_256"}.get(selector)
+                if cipher:
+                    features.append("RSN_pairwise_" + cipher)
+                continue
+            if selector in (1, 3, 5):
+                features.append("RSN_8021X_AKM")
+            if selector in (2, 4, 6):
+                features.append("RSN_PSK_AKM")
+            if selector in (3, 4, 9):
+                features.append("FT_AKM_advertised")
+            if selector in (8, 9):
+                features.append("SAE_AKM_advertised")
+            if selector == 18:
+                features.append("OWE_AKM_advertised")
         pos+=n*4
+    if "RSN_pairwise_CCMP_128" in features:
+        if "RSN_PSK_AKM" in features:
+            features.append("WPA2_Personal_compatible")
+        if "RSN_8021X_AKM" in features:
+            features.append("WPA2_Enterprise_compatible")
     if pos+2<=len(v):
         caps=int.from_bytes(v[pos:pos+2],"little")
         if caps&0x80:features.append("PMF_capable")
@@ -94,7 +116,10 @@ def decode(packet):
     if len(raw)<24:f.truncated=True;return f
     f.receiver=raw[4:10];f.transmitter=raw[10:16]
     if typ==0:f.bssid=raw[16:22]
-    if typ!=0 or f.protected:return f
+    if f.protected:return f
+    if typ == 2:
+        inspect_data(f, raw, fc)
+        return f
     # Fixed management parameters before information elements. Protected frames are not parsed.
     fixed={0:4,1:6,2:10,3:6,4:0,5:12,8:12,10:2,11:6,12:2}
     if sub not in fixed:return f
@@ -114,8 +139,25 @@ def decode(packet):
         eid,n=body[pos:pos+2];pos+=2
         if pos+n>len(body):f.truncated=True;break
         v=body[pos:pos+n];pos+=n
-        if eid in IE and n:f.features.append(IE[eid])
+        if eid in (1, 50):
+            rates = {r & 127 for r in v}
+            if channel and 2400 <= channel <= 2500:
+                if rates & {2, 4, 11, 22}:
+                    f.features.append("802.11b_compatible_rates")
+                if rates & {12, 18, 24, 36, 48, 72, 96, 108}:
+                    f.features.append("802.11g_compatible_rates")
+            if channel and 4900 <= channel < 5925 and rates & {12, 18, 24, 36, 48, 72, 96, 108}:
+                f.features.append("802.11a_compatible_rates")
+        elif eid == 42 and n == 1:
+            f.features.append("ERP_information")
+        elif eid == 54 and n == 3:
+            f.features.append("FT_mobility_domain")
+        elif eid in IE and n:f.features.append(IE[eid])
         elif eid==255 and n>=2 and v[0] in EXT:f.features.append(EXT[v[0]])
-        elif eid==48:f.features.extend(_rsn_features(v))
+        elif eid==48:
+            security = _rsn_features(v)
+            if sub not in (5, 8):
+                security = [x for x in security if not x.startswith("WPA2_")]
+            f.features.extend(security)
     f.features=sorted(set(f.features))
     return f

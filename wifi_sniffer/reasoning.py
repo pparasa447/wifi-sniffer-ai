@@ -2,6 +2,8 @@
 import json,re,urllib.request
 from typing import TypedDict
 NOTES={
+"eap_failure":"Check AP and RADIUS logs for method or policy errors. EAP Failure alone cannot identify a cause.",
+"eap_success":"EAP Success alone cannot verify VLAN assignment, key installation or DHCP.",
 "retry_observed":"A Retry bit is an observed retransmission indicator. Missing frames and multi-sensor capture mean it cannot establish packet-loss rate.",
 "nonzero_status":"A management status code indicates an observed reported outcome at a protocol stage. Inspect the matching request/response and device logs before attributing cause.",
 "disconnect_event":"A reason code describes the reported reason for deauthentication/disassociation. It does not establish who caused an issue or whether it was malicious.",

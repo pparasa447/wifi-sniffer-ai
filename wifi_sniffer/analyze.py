@@ -3,6 +3,7 @@ from collections import Counter
 from statistics import median
 from .capture import read_capture
 from .decode import decode
+from .enterprise import exchanges
 
 def band(mhz):
     if mhz is None:return "unknown"
@@ -36,7 +37,10 @@ def analyze_packets(packets):
     finding("disconnect_event","Disassociation/deauthentication management frame observed; inspect reason code and surrounding trace.",[r["frame"] for r in reasons])
     finding("reassociation_observed","Reassociation management frames observed; not proof of a completed roam or outage duration.",[f.number for f in frames if f.subtype.startswith("reassociation")])
     finding("modern_phy_advertisement","HE/EHT/Multi-Link element identifiers observed; advertisement is not proof of negotiated capabilities or active MLO.",sorted({i for k,v in feat.items() if k.startswith(("HE_","EHT_","multi_link")) for i in v}))
-    return {"schema_version":1,"packets_read":len(packets),"decoded_frames":len(frames),"malformed_frames":errors,"unsupported_linktype_packets":unsupported,
+    rounds = list(exchanges(frames))
+    finding("eap_failure", "EAP Failure observed. Correlate the exchange with controller and RADIUS logs.", feat.get("EAP_Failure", []))
+    finding("eap_success", "EAP Success observed. Check subsequent key installation and IP connectivity separately.", feat.get("EAP_Success", []))
+    return {"schema_version":1,"eap_rounds":rounds[:100],"packets_read":len(packets),"decoded_frames":len(frames),"malformed_frames":errors,"unsupported_linktype_packets":unsupported,
             "truncated_frames":sum(f.truncated for f in frames),"frame_types":dict(sorted(types.items())),"management_subtypes":dict(sorted(mgmt.items())),
             "band_counts":dict(sorted(Counter(band(f.channel_mhz) for f in frames).items())),
             "signal_dbm":{"samples":len(rssi),"min":min(rssi) if rssi else None,"median":median(rssi) if rssi else None,"max":max(rssi) if rssi else None},

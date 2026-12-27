@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "eap_rounds": [
+    {
+      "method": "TLS",
+      "result": "Success",
+      "frame_refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "method": "PEAP",
+      "result": "Failure",
+      "frame_refs": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "method": "FAST",
+      "result": "Success",
+      "frame_refs": [
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "packets_read": 11,
+  "decoded_frames": 11,
+  "malformed_frames": 0,
+  "unsupported_linktype_packets": 0,
+  "truncated_frames": 0,
+  "frame_types": {
+    "data": 9,
+    "management": 2
+  },
+  "management_subtypes": {
+    "beacon": 2
+  },
+  "band_counts": {
+    "2.4_GHz": 1,
+    "5_GHz": 10
+  },
+  "signal_dbm": {
+    "samples": 11,
+    "min": -50,
+    "median": -50,
+    "max": -50
+  },
+  "retry": {
+    "flagged": 0,
+    "eligible_observed": 11,
+    "fraction": 0.0
+  },
+  "capture_span_seconds": 10.0,
+  "feature_evidence": {
+    "802.11a_compatible_rates": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "802.11b_compatible_rates": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "802.11g_compatible_rates": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "EAP_FAST": {
+      "count": 2,
+      "frame_refs": [
+        9,
+        10
+      ]
+    },
+    "EAP_Failure": {
+      "count": 1,
+      "frame_refs": [
+        8
+      ]
+    },
+    "EAP_PEAP": {
+      "count": 2,
+      "frame_refs": [
+        6,
+        7
+      ]
+    },
+    "EAP_Request": {
+      "count": 3,
+      "frame_refs": [
+        3,
+        6,
+        9
+      ]
+    },
+    "EAP_Response": {
+      "count": 3,
+      "frame_refs": [
+        4,
+        7,
+        10
+      ]
+    },
+    "EAP_Success": {
+      "count": 2,
+      "frame_refs": [
+        5,
+        11
+      ]
+    },
+    "EAP_TLS": {
+      "count": 2,
+      "frame_refs": [
+        3,
+        4
+      ]
+    },
+    "ERP_information": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "FT_AKM_advertised": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "FT_mobility_domain": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "HT_capabilities": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "RSN_8021X_AKM": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "RSN_PSK_AKM": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    },
+    "RSN_pairwise_CCMP_128": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "RSN_present": {
+      "count": 2,
+      "frame_refs": [
+        1,
+        2
+      ]
+    },
+    "VHT_capabilities": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "WPA2_Enterprise_compatible": {
+      "count": 1,
+      "frame_refs": [
+        2
+      ]
+    },
+    "WPA2_Personal_compatible": {
+      "count": 1,
+      "frame_refs": [
+        1
+      ]
+    }
+  },
+  "status_events": [],
+  "reason_events": [],
+  "findings": [
+    {
+      "code": "eap_failure",
+      "summary": "EAP Failure observed. Correlate the exchange with controller and RADIUS logs.",
+      "frame_refs": [
+        8
+      ],
+      "reference_count": 1
+    },
+    {
+      "code": "eap_success",
+      "summary": "EAP Success observed. Check subsequent key installation and IP connectivity separately.",
+      "frame_refs": [
+        5,
+        11
+      ],
+      "reference_count": 2
+    }
+  ],
+  "limitations": [
+    "Only observed frames; no payload, SSID, MAC address, key or absolute timestamp output.",
+    "IE identifiers indicate observed advertisement only; no 320 MHz, 4096-QAM, puncturing or active MLO claim without PHY/link evidence.",
+    "No throughput, packet-loss, causal power attribution or complete roaming latency inference. Multiple interfaces may have unsynchronized timestamps.",
+    "Protected management contents and unsupported link types are not decrypted or decoded. Wi-Fi 8/802.11bn is research roadmap only."
+  ]
+}

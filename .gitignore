@@ -228,3 +228,4 @@ captures/
 *.pcapng
 *.cap
 !examples/synthetic/wifi7_markers.pcap
+!examples/synthetic/enterprise.pcap
