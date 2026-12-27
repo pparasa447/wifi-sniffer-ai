@@ -1,0 +1,5 @@
+**
+!wifi_sniffer/*.py
+!examples/synthetic/enterprise.pcap
+!examples/enterprise_report.json
+!deploy/check.py

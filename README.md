@@ -64,3 +64,7 @@ The synthetic fixture exercises marker recognition using abbreviated elements. T
 ## Optional local AI
 
 Install with `python3 -m pip install -e '.[ai]'`. With Ollama serving qwen2.5:3b on localhost, append `--ai` to the analyzer command. LangGraph selects diagnostic notes, requests a hypothesis using summary metadata and checks cited frame numbers against findings. Check the interpretation manually. A valid reference alone cannot establish causality. The optional MCP module exposes summary lookup. Core tests run offline without model weights.
+
+## Docker, Kubernetes and AWS
+
+Replay the synthetic enterprise capture as a non-root batch job. [Run locally or deploy to Amazon EKS through ECR](deploy/README.md). The GitHub workflow builds and tests the container without cloud credentials. AWS execution is opt-in.
